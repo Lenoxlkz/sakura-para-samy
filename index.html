@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<!--
+  ══════════════════════════════════════════════════════════════════
+   PARA SAMY 🌸 · de Abry, con amor — Aldea de los Pétalos
+   CÓMO EDITAR: todo el texto personalizado vive en el <script>
+   final, en los arrays con nombre (LETTER, AFFIRM, HEALS,
+   FORTUNES, CATMSGS, words). Cambia lo que quieras ahí y listo.
+  ══════════════════════════════════════════════════════════════════
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d15">
+<meta name="description" content="Una página hecha con amor para Samy, mi Sakura. 🌸">
+<title>Para Samy 🌸 | Abry &amp; Samy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#160d15;--wine:#682b43;--rose:#f48fb1;--sakura:#ffb7cf;--green:#9fe8c2;--gold:#f5c96b;--violet:#c9a0e6;--cream:#fff3f6;--muted:#d9c3cd}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--cream);font-family:Georgia,'Noto Serif JP','Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#58244a 0%,#241229 45%,var(--bg) 80%) fixed;overflow-x:hidden}
+  canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .aurora{position:fixed;inset:-20%;pointer-events:none;z-index:0;background:radial-gradient(40% 30% at 20% 30%,#f48fb12e,transparent 70%),radial-gradient(35% 30% at 80% 60%,#f5c96b1e,transparent 70%),radial-gradient(40% 35% at 50% 90%,#682b4355,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+  main{position:relative;z-index:2}
+  section{width:min(760px,92%);margin:auto;text-align:center}
+
+  /* ═══ HERO ═══ */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 0 90px;position:relative;overflow:hidden}
+  .deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+  .moon{position:absolute;top:12%;right:15%;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff7e0,#f0dcab 65%,#e3c68f);box-shadow:0 0 70px 12px #f7e7c640;animation:moonglow 7s ease-in-out infinite}
+  .cloud{position:absolute;height:32px;width:190px;border-radius:99px;background:linear-gradient(180deg,#3d1f42,#2a1531);opacity:.85;animation:driftcloud linear infinite}
+  .cloud::before{content:'';position:absolute;left:34px;top:-18px;width:80px;height:44px;border-radius:99px;background:inherit}
+  .cloud::after{content:'';position:absolute;left:100px;top:-10px;width:64px;height:34px;border-radius:99px;background:inherit}
+  .c1{top:23%;left:-220px;animation-duration:70s}
+  .c2{top:36%;left:-300px;width:150px;animation-duration:95s;animation-delay:-40s}
+  .lantern{position:absolute;top:0;width:46px;height:64px;transform-origin:top center;animation:sway 5.5s ease-in-out infinite}
+  .lantern::before{content:'';position:absolute;top:-64px;left:50%;width:1px;height:64px;background:#8a5f76}
+  .lantern::after{content:'';position:absolute;top:100%;left:50%;width:2px;height:22px;background:#8a5f76}
+  .lbody{width:100%;height:100%;border-radius:10px;border-top:6px solid #6d3f5f;border-bottom:6px solid #6d3f5f;background:radial-gradient(circle at 50% 32%,#ffc9d9,#f284a8 72%),repeating-linear-gradient(90deg,transparent 0 8px,#00000015 8px 10px);box-shadow:0 0 26px #ff8fb359;display:flex;align-items:center;justify-content:center}
+  .lbody span{color:#fff3f6;font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700;text-shadow:0 0 8px #fff6}
+  .lan1{left:8%}.lan2{right:8%;animation-delay:-2.7s}
+  .fuji{position:absolute;bottom:0;left:0;width:100%;height:min(36vh,300px)}
+  .torii{position:absolute;bottom:30px;right:7%;width:min(150px,24vw);filter:drop-shadow(0 0 14px #d9485f33)}
+  .ring{position:absolute;top:50%;left:50%;border:1px solid #ffb7cf33;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+  .r1{width:min(480px,90vw);height:min(480px,90vw);animation:spin 40s linear infinite;border-style:dashed}
+  .r2{width:min(640px,120vw);height:min(640px,120vw);animation:spin 70s linear infinite reverse;border-color:#f48fb122}
+  .ring::after{content:'❀';position:absolute;top:-9px;left:50%;color:var(--sakura);font-size:16px}
+  .eyebrow{letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+  .eyebrow .jp{font-family:'Noto Serif JP',serif;letter-spacing:.14em;color:var(--sakura)}
+  h1{font-weight:400;font-size:clamp(48px,13vw,112px);line-height:1;margin:24px 0 16px;background:linear-gradient(100deg,#fff3f6,#ffb7cf,#9fe8c2,#f5c96b,#fff3f6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+  h1 i{font-style:italic}
+  .subtitle{color:var(--muted);font-size:18px;line-height:1.7;max-width:480px;margin:0 auto}
+  .clock{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .clock div{min-width:72px;padding:12px 10px;border:1px solid #7a4a6a;border-radius:16px;background:#22132299;backdrop-filter:blur(6px)}
+  .clock b{display:block;font:400 26px Georgia,serif;color:var(--sakura)}
+  .clock small{font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .clocklabel{margin-top:14px;font:12px Arial,sans-serif;letter-spacing:.14em;color:#c9a9b8}
+  .rankchip{margin-top:22px;padding:14px 20px 16px;border:1px solid #7a4a6a;border-radius:16px;background:#22132299;backdrop-filter:blur(6px);max-width:420px}
+  .rankchip b{display:block;font:400 20px Georgia,serif;color:var(--green)}
+  .rankchip .rk{display:block;margin-top:6px;font:11px Arial,sans-serif;letter-spacing:.1em;color:#c9a9b8}
+  .rankbar{width:100%;height:6px;border-radius:99px;background:#3a2336;overflow:hidden;margin-top:9px}
+  .rankbar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f48fb1,#f5c96b,#9fe8c2);transition:width 1.2s ease}
+  .cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:11px Arial,sans-serif;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;animation:bob 2.4s ease-in-out infinite;z-index:1}
+
+  /* ═══ MARQUEE ═══ */
+  .marquee{position:relative;z-index:2;overflow:hidden;border-block:1px solid #7a4a6a;background:#221322cc;padding:14px 0;white-space:nowrap}
+  .marquee div{display:inline-block;animation:slide 30s linear infinite;color:var(--gold);font-style:italic;font-size:18px;letter-spacing:.04em}
+  .marquee span{margin:0 22px}.marquee em{color:var(--sakura);font-style:normal}
+
+  /* ═══ SECCIONES ═══ */
+  .sec{padding:88px 0 30px}
+  .divider{display:flex;align-items:center;gap:14px;color:#8a5f76;margin-bottom:26px}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#8a5f76,transparent)}
+  .tag{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .jpbadge{display:inline-block;margin-left:12px;font-family:'Noto Serif JP',serif;font-size:14px;color:var(--sakura);border:1px solid #7a4a6a;border-radius:10px;padding:4px 10px;background:#22132299;vertical-align:5px;letter-spacing:.1em}
+  .sec h2{font-weight:400;font-size:clamp(26px,6vw,36px);margin:10px 0 6px}
+  .sec h2 i{color:var(--rose)}
+  .lead{color:var(--muted);line-height:1.85;font-size:17px;max-width:580px;margin:14px auto 28px}
+
+  /* ═══ CAPÍTULOS ═══ */
+  .chapters{padding:100px 0 30px;display:grid;gap:34px}
+  .card{position:relative;text-align:left;padding:34px 28px 30px;border-radius:22px;background:linear-gradient(145deg,#331c33f2,#1d1220f5);box-shadow:0 24px 70px #0007;overflow:hidden}
+  .card::before{content:'';position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(120deg,#f48fb1,#f5c96b,#9fe8c2,#f48fb1);background-size:300% 300%;animation:shimmer 9s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .num{position:absolute;right:20px;top:-6px;font-size:120px;line-height:1;color:#ffb7cf14;font-style:italic;pointer-events:none}
+  .card .tag{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .card h2{font-weight:400;font-size:clamp(26px,6vw,34px);margin:10px 0 14px}
+  .card h2 i{color:var(--rose)}
+  .card p{margin:0;color:var(--muted);line-height:1.85;font-size:17px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .pnl{padding:18px 16px;border:1px solid #7a4a6a;border-radius:14px;background:#1c1120cc;text-align:left}
+  .pnl h3{margin:0 0 10px;font:700 12px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .pnl ul{margin:0;padding-left:20px;color:var(--muted);line-height:1.9;font-size:15px}
+
+  /* ═══ BOTONES Y TARJETAS DE MENSAJE ═══ */
+  button{cursor:pointer;border:1px solid var(--wine);border-radius:999px;padding:15px 28px;background:var(--wine);color:var(--cream);font:13px Arial,sans-serif;letter-spacing:.08em;transition:.25s;box-shadow:0 0 0 0 #f48fb166;animation:pulse 2.8s infinite}
+  button:hover{background:var(--gold);border-color:var(--gold);color:#21151b;transform:translateY(-3px)}
+  button.cha{background:linear-gradient(135deg,#7ad3a6,#4fae7f);border-color:transparent;color:#12251c;font-weight:700;letter-spacing:.14em;box-shadow:0 0 0 0 #9fe8c266;animation:pulse 2.8s infinite}
+  button.cha:hover{background:linear-gradient(135deg,#9fe8c2,#63c795)}
+  button.heal{background:linear-gradient(135deg,#c9a0e6,#8f5cc4);border-color:transparent;color:#1d1226;font-weight:700;box-shadow:0 0 0 0 #c9a0e666}
+  button.heal:hover{background:linear-gradient(135deg,#d9b8f0,#a877d9)}
+  .saycard{display:none;margin:26px auto 0;padding:22px 22px;border-radius:16px;background:#1c1120d9;border:1px solid #7a4a6a;line-height:1.8;font-size:19px;font-style:italic;color:#fdeef4;max-width:560px;backdrop-filter:blur(6px)}
+  .saycard.show{display:block;animation:fade .8s ease}
+  #chasay{border-left:3px solid var(--green)}
+  #healsay{border-left:3px solid var(--violet)}
+  .subnote{display:block;margin-top:14px;font:12px Arial,sans-serif;letter-spacing:.1em;color:#c9a9b8}
+
+  /* ═══ MISIONES ═══ */
+  .missions{display:grid;gap:12px;text-align:left;margin-top:6px}
+  .mrow{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid #6d3f5f;border-radius:14px;background:#22132299}
+  .mbadge{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px Arial,sans-serif;color:#1c0f1c}
+  .mS{background:linear-gradient(135deg,#ffe29a,#f5c96b)}
+  .mA{background:linear-gradient(135deg,#ff9fb8,#f48fb1)}
+  .mB{background:linear-gradient(135deg,#c9f5dd,#9fe8c2)}
+  .mC{background:linear-gradient(135deg,#e6d6ea,#c9b3d6)}
+  .mrow p{margin:0;flex:1;color:var(--cream);font-size:16px;line-height:1.6}
+  .mrow small{display:block;color:var(--muted);font-size:12.5px;font-style:italic}
+
+  /* ═══ GATO ═══ */
+  .catface{font-size:72px;cursor:pointer;user-select:none;display:inline-block;animation:bobcat 4.5s ease-in-out infinite;filter:drop-shadow(0 10px 22px #0006)}
+  .pawrow{display:flex;gap:18px;justify-content:center;margin:20px 0 4px;color:#c98ba4;font-size:20px}
+  .pawrow span{opacity:.2;animation:paw 2.8s infinite}
+  .pawrow span:nth-child(1){animation-delay:0s}.pawrow span:nth-child(2){animation-delay:.25s}.pawrow span:nth-child(3){animation-delay:.5s}.pawrow span:nth-child(4){animation-delay:.75s}.pawrow span:nth-child(5){animation-delay:1s}
+  #catmsg{border-left:3px solid var(--sakura);font-size:17px}
+
+  /* ═══ SELLOS DE PROMESA ═══ */
+  .seals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:6px}
+  .seal{padding:20px 12px 16px;border:1px solid #6d3f5f;border-radius:14px;background:#22132299;text-align:center;transition:.3s}
+  .seal:hover{transform:translateY(-4px);border-color:var(--sakura);box-shadow:0 12px 30px #f48fb126}
+  .seal .kanji{font-family:'Noto Serif JP',serif;font-size:34px;color:var(--gold);display:block}
+  .seal h3{margin:8px 0 6px;font:600 12px Arial,sans-serif;letter-spacing:.14em;color:var(--sakura);text-transform:uppercase}
+  .seal p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+
+  /* ═══ CANCIONES ═══ */
+  .songs{display:grid;gap:12px;text-align:left;margin-top:6px}
+  .srow{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid #6d3f5f;border-left:3px solid var(--gold);background:#22132299}
+  .play{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:14px}
+  .srow b{color:var(--cream);font-size:17px}
+  .srow em{color:var(--sakura);font-style:italic;font-size:14.5px}
+  .srow p{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.7;font-style:italic}
+
+  /* ═══ OMIKUJI ═══ */
+  .slip{max-width:280px;margin:28px auto 0;background:linear-gradient(180deg,#fffaf0,#fdeee2);color:#4a1f33;border-radius:10px;padding:20px 16px 16px;position:relative;box-shadow:0 16px 40px #0008;display:none}
+  .slip.show{display:block;animation:slipdrop .7s cubic-bezier(.2,.9,.3,1.25)}
+  .slip::before{content:'';position:absolute;top:0;left:0;right:0;height:10px;background:#d9485f;border-radius:10px 10px 0 0}
+  .slip::after{content:'';position:absolute;top:10px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#d9485f 0 10px,transparent 10px 18px)}
+  .slip .k{writing-mode:vertical-rl;font-family:'Noto Serif JP',serif;font-size:42px;font-weight:700;color:#d9485f;margin:14px auto 0;display:block;width:max-content;line-height:1}
+  .slip p{margin:14px 0 0;text-align:center;font-size:15px;line-height:1.65;color:#5a2340;font-style:italic}
+  .slip .luck{display:block;text-align:center;margin-top:12px;font:12px Arial,sans-serif;color:#a05a72;letter-spacing:.06em}
+  .slip .luck b{color:#d9485f}
+
+  /* ═══ CARTA ═══ */
+  .letterwrap{padding:88px 0 30px}
+  .letterwrap h2{font-weight:400;font-size:clamp(30px,7vw,46px);margin:0 0 10px}
+  .letterwrap h2 i{color:var(--rose)}
+  .letterwrap>p{color:var(--muted);margin:0 0 28px}
+  .paper{display:none;text-align:left;margin-top:34px;padding:32px 26px;border-radius:20px;background:#160d15cc;border:1px solid #7a4a6a;border-left:3px solid var(--gold);line-height:2;font-size:18px;color:#fdeef4;white-space:pre-line;min-height:120px;backdrop-filter:blur(6px)}
+  .paper.show{display:block;animation:fade .8s ease}
+  .caret{display:inline-block;width:2px;height:1.1em;background:var(--gold);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+
+  /* ═══ FINAL ═══ */
+  .finale{padding:120px 0 40px}
+  .bigpetal{font-size:clamp(96px,26vw,170px);line-height:1;color:var(--sakura);display:inline-block;filter:drop-shadow(0 0 30px #ffb7cfaa);animation:beat 2.6s ease-in-out infinite;cursor:pointer;user-select:none}
+  .finale p{font-size:clamp(22px,5.5vw,32px);line-height:1.55;font-style:italic;color:var(--gold);margin:26px 0 0}
+  .finale .kizuna{font-size:19px;color:var(--sakura);margin-top:18px;font-style:italic}
+  .foot{padding:30px 0 60px;color:#a98d99;font-size:14px;font-style:italic}
+  .foot .spiral{display:block;margin:0 auto 10px;width:56px;opacity:.85}
+  .foot .jp{font-family:'Noto Serif JP',serif;color:var(--sakura);font-style:normal}
+
+  /* ═══ ANIMACIONES ═══ */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s ease,transform 1.1s ease}
+  .rv.in{opacity:1;transform:none}
+  .pop{position:fixed;pointer-events:none;z-index:9;color:var(--rose);animation:rise 3.2s ease-out forwards}
+  .chapop{position:fixed;pointer-events:none;z-index:10;font:900 44px Georgia,serif;transform:translate(-50%,-50%);animation:chapop 1.2s ease-out forwards}
+  .healglow{position:fixed;inset:0;pointer-events:none;z-index:8;background:radial-gradient(circle at 50% 55%,#c9a0e62e,transparent 55%);animation:fade 3.2s ease forwards}
+
+  @keyframes shimmer{to{background-position:300% 0}}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes drift{to{transform:translate(4%,3%) scale(1.08)}}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.6}50%{transform:translate(-50%,8px);opacity:1}}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes pulse{70%{box-shadow:0 0 0 16px #f48fb100}100%{box-shadow:0 0 0 0 #f48fb100}}
+  @keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.1)}}
+  @keyframes rise{to{transform:translate(var(--dx),-90vh) rotate(var(--rot));opacity:0}}
+  @keyframes chapop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+  @keyframes moonglow{50%{box-shadow:0 0 90px 18px #f7e7c655}}
+  @keyframes driftcloud{to{transform:translateX(calc(100vw + 480px))}}
+  @keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+  @keyframes paw{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+  @keyframes bobcat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  @keyframes slipdrop{from{opacity:0;transform:translateY(-26px) rotate(-4deg)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+  @media(max-width:520px){.duo{grid-template-columns:1fr}}
+  @media(max-width:480px){
+    .card{padding:30px 20px 26px}.num{font-size:90px}
+    .paper{padding:26px 18px;font-size:17px}
+    .moon{width:64px;height:64px;right:10%}
+    .lantern{width:36px;height:50px}.lantern::before{top:-50px;height:50px}
+    .lbody span{font-size:15px}
+    .torii{right:4%;width:100px}
+    .chapop{font-size:34px}
+  }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<canvas id="sky"></canvas>
+
+<main>
+  <!-- ═══ HERO: nuestra aldea ═══ -->
+  <section class="hero">
+    <div class="deco">
+      <div class="moon"></div>
+      <div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="lantern lan1"><div class="lbody"><span>桜</span></div></div>
+      <div class="lantern lan2"><div class="lbody"><span>愛</span></div></div>
+      <svg class="fuji" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="#241028" d="M0,320 L0,225 Q180,155 320,208 T640,192 T980,216 T1280,198 L1440,232 L1440,320 Z"/>
+        <path fill="#2d1330" d="M300,320 Q500,240 640,122 L700,122 Q760,122 830,150 Q1000,240 1150,320 Z"/>
+        <path fill="#f2d9e3" d="M640,122 L628,148 Q650,162 676,150 Q694,168 722,152 Q744,166 770,150 L790,132 Q760,122 700,122 Z"/>
+      </svg>
+      <svg class="torii" viewBox="0 0 120 100" aria-hidden="true">
+        <g fill="#8f2f52">
+          <path d="M4,10 Q60,-2 116,10 L112,22 Q60,13 8,22 Z"/>
+          <rect x="16" y="34" width="88" height="8" rx="2"/>
+          <rect x="57" y="20" width="6" height="16"/>
+          <path d="M28,24 L25,100 L39,100 L41,26 Z"/>
+          <path d="M92,24 L95,100 L81,100 L79,26 Z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="inner">
+      <div class="eyebrow">Aldea de los Pétalos · <span class="jp">桜</span></div>
+      <h1>Abry <i>&amp;</i> Samy</h1>
+      <p class="subtitle">Todo lo que siento y no siempre sé decir en voz alta, esta vez escrito en pétalos. Para ti, mi Sakura.</p>
+      <div class="clock" id="clock">
+        <div><b id="d">0</b><small>días</small></div>
+        <div><b id="h">0</b><small>horas</small></div>
+        <div><b id="m">0</b><small>min</small></div>
+        <div><b id="s">0</b><small>seg</small></div>
+      </div>
+      <div class="clocklabel">♥ juntos desde el 18 de agosto de 2026 ♥</div>
+      <div class="rankchip">
+        <b id="rankname">…</b>
+        <div class="rankbar"><span id="rankfill"></span></div>
+        <small class="rk" id="ranknext">…</small>
+      </div>
+    </div>
+    <div class="cue">baja despacio ↓</div>
+  </section>
+
+  <div class="marquee"><div id="mq"></div></div>
+
+  <!-- ═══ CAPÍTULOS ═══ -->
+  <section class="chapters">
+    <article class="card rv">
+      <div class="num">I</div>
+      <div class="tag">Capítulo uno</div>
+      <h2>Lo que a veces <i>me cuesta</i></h2>
+      <p>Decirte todo lo que siento. No porque sienta poco, sino porque siento muchísimo y las palabras se me quedan cortas. Hay días en que me pregunto si te estoy dando todo lo que mereces. Esta página entera es mi intento de corregir eso: cada rincón dice algo que yo no supe pronunciar en voz alta.</p>
+    </article>
+    <article class="card rv">
+      <div class="num">II</div>
+      <div class="tag">Capítulo dos</div>
+      <h2>Nuestro trato <i>equivalente</i></h2>
+      <p>Lo que me das y lo que intento devolverte, en la misma moneda: amor.</p>
+      <div class="duo">
+        <div class="pnl">
+          <h3>Tú me das</h3>
+          <ul>
+            <li>memes a mitad de la noche</li>
+            <li>canciones con dedicatoria</li>
+            <li>videos de anime "solo porque sí"</li>
+            <li>tu cariño sin condiciones</li>
+            <li>un "te amo" que nunca falla</li>
+          </ul>
+        </div>
+        <div class="pnl">
+          <h3>Yo te devuelvo</h3>
+          <ul>
+            <li>todo lo que soy, a mi modo torpe</li>
+            <li>mi tiempo y mi lealtad</li>
+            <li>mis silencios, que nunca son desamor</li>
+            <li>cada día, un pedazo más de mí</li>
+            <li>esta página: mi mejor jutsu</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+    <article class="card rv">
+      <div class="num">III</div>
+      <div class="tag">Capítulo tres</div>
+      <h2>Lo que somos <i>a la distancia</i></h2>
+      <p>Kilómetros de por medio y aun así nos chateamos todos los días: memes, noticias estilo meme, juegos, comedia, anime, canciones que dicen lo que a veces no decimos. Hay días en que dudas de ti, en que el ánimo te baja o los celos te visitan; nada de eso me molesta: eres humana, es parte del proceso, y yo me quedo contigo entera, con tus bajones, tus dudas y tus ganas.</p>
+    </article>
+  </section>
+
+  <!-- ═══ INNER SAKURA ═══ -->
+  <section class="sec rv">
+    <div class="divider">❀</div>
+    <div class="tag">Sello de confianza · しゃんなろー</div>
+    <h2>Cuando dudes de ti, <i>modo Inner Sakura</i></h2>
+    <p class="lead">Sakura tiene una voz interior que la levanta a puño limpio cuando el mundo la baja. La tuya habla con mi voz. Toca el botón cada vez que necesites el ¡CHA! de vuelta a ti.</p>
+    <button class="cha" id="cha" type="button">¡CHA! ¡Dame ánimo!</button>
+    <div class="saycard" id="chasay" aria-live="polite"></div>
+  </section>
+
+  <!-- ═══ SELLO BYAKUGŌ ═══ -->
+  <section class="sec rv">
+    <div class="divider">❀</div>
+    <div class="tag">Cien curas · 百豪の術</div>
+    <h2>Para los días difíciles, <i>Sello Byakugō</i></h2>
+    <p class="lead">El sello de Sakura guarda energía para curarse en los momentos peores. El mío guarda abrazos. Tócalo en los días de bajón: te envío una tormenta de pétalos y algo que necesitas leer.</p>
+    <button class="heal" id="heal" type="button">◆ Activar mi sello de cura</button>
+    <div class="saycard" id="healsay" aria-live="polite"></div>
+    <span class="subnote">(mientras lo lees, está lloviendo una tormenta de pétalos)</span>
+  </section>
+
+  <!-- ═══ MISIONES ═══ -->
+  <section class="sec rv">
+    <div class="divider">❀</div>
+    <div class="tag">Registro de la aldea · 任務</div>
+    <h2>Nuestras misiones <i>a distancia</i></h2>
+    <p class="lead">Ser ninjas del amor a kilómetros de distancia tiene su lista de misiones. Esta es la nuestra, y la llevamos de maravilla.</p>
+    <div class="missions">
+      <div class="mrow"><div class="mbadge mS">S</div><p>Sobrevivir la semana sin abrazarnos<small>completada <b id="weeks">0</b> veces… y contando</small></p></div>
+      <div class="mrow"><div class="mbadge mA">A</div><p>Maratón de memes, videos de anime y chistes que solo nosotros entendemos<small>en curso, todos los días</small></p></div>
+      <div class="mrow"><div class="mbadge mB">B</div><p>Canción del día: la que me recuerde a ti se te envía de inmediato<small>misión recurrente, sin fecha de fin</small></p></div>
+      <div class="mrow"><div class="mbadge mC">C</div><p>Buenos días y buenas noches sin fallar ni uno<small>racha activa desde el 18 de agosto de 2026</small></p></div>
+      <div class="mrow"><div class="mbadge mB">D</div><p>Recordarte cuánto te amo<small>demasiado fácil para ser misión, pero aquí queda</small></p></div>
+    </div>
+  </section>
+
+  <!-- ═══ EL GATO ═══ -->
+  <section class="sec rv">
+    <div class="divider">❀</div>
+    <div class="tag">Aldeano de honor · 忍猫</div>
+    <h2>El guardián peludo <i>de tu aldea</i></h2>
+    <p class="lead">En tu aldea vive un ninja peludo que duerme dieciséis horas al día y aun así protege lo más importante: a ti. Cuando la distancia no me deja estar ahí para cuidarte, él sí está: ronronea a tu lado, te acompaña en los bajones y te mira como si fueras el mundo entero. No me molesta admitirlo: te eligió bien. Aunque empatamos, porque yo también te miro así.</p>
+    <div class="catface" id="catface" title="Acarícialo">🐈</div>
+    <div class="pawrow" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span></div>
+    <button id="cat" type="button">Acariciar al guardián 🐾</button>
+    <div class="saycard" id="catmsg" aria-live="polite"></div>
+  </section>
+
+  <!-- ═══ SELLOS DE PROMESA ═══ -->
+  <section class="sec rv">
+    <div class="divider">❀</div>
+    <div class="tag">Doce sellos · 印</div>
+    <h2>Sellos de manos, <i>sellos de promesas</i></h2>
+    <p class="lead">En la aldea, cada sello de manos crea algo: fuego, clones, relámpagos. Los nuestros crean promesas. Estos son los míos contigo.</p>
+    <div class="seals">
+      <div class="seal"><span class="kanji">子</span><h3>Ne · Rata</h3><p>No dejarte nunca sin palabras: cada día te escribo, aunque sea un "buenos días, mi Sakura".</p></div>
+      <div class="seal"><span class="kanji">丑</span><h3>Ushi · Buey</h3><p>Paciencia infinita: con tus días de bajón, con tus dudas, contigo aprendiendo a quererte.</p></div>
+      <div class="seal"><span class="kanji">寅</span><h3>Tora · Tigre</h3><p>Defenderte siempre: de los malos días, de los malos pensamientos, de cualquiera que te haga dudar.</p></div>
+      <div class="seal"><span class="kanji">辰</span><h3>Tatsu · Dragón</h3><p>Soñar en grande con nosotros y construirlo despacio, sin prisa pero sin pausa.</p></div>
+      <div class="seal"><span class="kanji">酉</span><h3>Tori · Pájaro</h3><p>Mandarte señales todo el día: memes, canciones y videos, como pájaros mensajeros del amor.</p></div>
+      <div class="seal"><span class="kanji">戌</span><h3>Inu · Perro</h3><p>Lealtad total: ni la distancia, ni los bajones, ni los celos naturales me mueven de tu lado.</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ CANCIONES ═══ -->
+  <section class="sec rv">
+    <div class="divider">❀</div>
+    <div class="tag">Banda sonora · 歌</div>
+    <h2>Canciones <i>para dedicarte</i></h2>
+    <p class="lead">De la banda sonora de nosotros: piezas del mundo Naruto que ya suenan a ti. La playlist completa la seguimos construyendo juntos; estas son las mías.</p>
+    <div class="songs">
+      <div class="srow"><div class="play">▶</div><div><b>Sakura's Theme</b> — <em>Toshio Masuda (OST de Naruto)</em><p>Va primero porque es tu tema: mi flor favorita en toda la serie.</p></div></div>
+      <div class="srow"><div class="play">▶</div><div><b>Blue Bird</b> — <em>Ikimono-gakari (Opening 3)</em><p>Porque contigo aprendí qué es apuntarle al cielo azul sin miedo a volar.</p></div></div>
+      <div class="srow"><div class="play">▶</div><div><b>Wind</b> — <em>Akeboshi (Ending 1)</em><p>Porque hasta el viento que nos separa me trae tu "te amo" cada día.</p></div></div>
+      <div class="srow"><div class="play">▶</div><div><b>Go!!! (Fighting Dreamers)</b> — <em>Flow (Opening 4)</em><p>Por tu energía: puro ¡CHA! Mi dreamer favorita.</p></div></div>
+      <div class="srow"><div class="play">▶</div><div><b>Sadness and Sorrow</b> — <em>Toshio Masuda (OST)</em><p>Para los días de distancia: hasta la tristeza suena hermosa cuando es por alguien que vale tanto.</p></div></div>
+      <div class="srow"><div class="play">▶</div><div><b>Silhouette</b> — <em>KANA-BOON (Opening 16)</em><p>Porque cada día que pasa, tu silueta se me hace más necesaria en el horizonte.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ OMIKUJI ═══ -->
+  <section class="sec rv">
+    <div class="divider">❀</div>
+    <div class="tag">Templo de la aldea · おみくじ</div>
+    <h2>Omikuji <i>del amor</i></h2>
+    <p class="lead">En los templos japoneses se sacan papelitos de la fortuna. El nuestro está arreglado: aquí siempre sales ganando. Toma el tuyo.</p>
+    <button id="omikuji" type="button">Sacar mi omikuji 🎋</button>
+    <div class="slip" id="slip" aria-live="polite">
+      <span class="k">大吉</span>
+      <p id="fortunetxt"></p>
+      <small class="luck">Número de la suerte: <b id="lucknum">7</b></small>
+    </div>
+  </section>
+
+  <!-- ═══ CARTA ═══ -->
+  <section class="letterwrap rv">
+    <h2>Una carta, <i>sin filtros</i></h2>
+    <p>Ábrela cuando tengas un ratito tranquilo.</p>
+    <button id="open" type="button">Abrir mi carta ♥</button>
+    <div class="paper" id="paper"><span id="txt"></span><span class="caret"></span></div>
+  </section>
+
+  <!-- ═══ FINAL ═══ -->
+  <section class="finale rv">
+    <div class="bigpetal" id="petal">❀</div>
+    <p>Aunque estemos a kilómetros,<br>mi corazón siempre vive en tu aldea.</p>
+    <p class="kizuna">Cada día contigo es hanami: contemplar lo más hermoso que conozco. <span style="font-family:'Noto Serif JP',serif">絆</span></p>
+    <div class="foot">
+      <svg class="spiral" viewBox="0 0 76 60" aria-hidden="true"><path d="M34 32a3 3 0 0 1 3 3 8 8 0 0 1-8 8 15 15 0 0 1-15-15 26 26 0 0 1 26-26 34 34 0 0 1 34 34" fill="none" stroke="#f5c96b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      Toca la flor. Hecho a mano, con cariño, en la Aldea de los Pétalos.<br>De Abry para Samy. <span class="jp">桜</span>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* ══════════════════════════════════════════════════════════════
+     ZONA DE EDICIÓN: cambia los textos de aquí y la página entera
+     se actualiza sola. Todo el resto es decorado. 🌸
+     ══════════════════════════════════════════════════════════════ */
+
+  /* Marquesina */
+  const words=['te amo','mi Sakura','¡cha!','mi kizuna','a la distancia y de todas formas','mi persona favorita','te elijo todos los días','mi hanami favorito'];
+
+  /* Frases del modo Inner Sakura (ánimo) */
+  const AFFIRM=[
+    'Mírate como te miro yo: alguien que ilumina habitaciones sin darse cuenta.',
+    'Tu energía no es "demasiado". Es mi lugar favorito del mundo.',
+    'Los días malos también te los gano contigo. Nunca estás sola.',
+    'Eso que lograste hoy y crees poca cosa: yo lo celebro como victoria de rango S.',
+    'Tu gato te eligió, y yo también. Los dos tenemos un gusto excelente.',
+    'Dudar de ti no te hace menos: te hace humana. Y yo te amo entera.',
+    'Cuando tu cabeza te diga que no vales, acuérdate: alguien cruzaría el mapa por ti. Empecé por construirte una aldea.',
+    'Tu cariño no es poca cosa: es literalmente lo que me sostiene.',
+    'Hoy no tenías ganas y aun así diste todo. Eso es fuerza, no debilidad.',
+    'La que ves en el espejo no es la que yo veo. Yo veo a mi persona favorita.',
+    'Te amo en versión enérgica, dormida, celosa, cansada y victoriosa. Todas las versiones.',
+    '¡CHA! Levanta la cabeza: eres la mejor Sakura de todas las aldeas.'
+  ];
+
+  /* Mensajes del Sello Byakugō (días difíciles) */
+  const HEALS=[
+    'Respira. Estoy aquí, aunque hoy el mapa diga otra cosa.',
+    'Regla de la aldea: los días tristes también cuentan conmigo adentro.',
+    'No tienes que estar bien siempre para que yo me quede. Me quedo gratis.',
+    'Cada pétalo que está cayendo ahora mismo es un abrazo mío con retraso de distancia.',
+    'Mañana te despiertas y sigo aquí. Pasado mañana también. Misión de por vida.',
+    'Tu pecho cansado también descansa hoy. Date crédito por aguantar tanto.',
+    'Si hoy solo puedes existir, existe sabiendo que te amo.',
+    'El sello no se rompe: ni con bajones, ni con distancia, ni con celos. Está sellado contigo.'
+  ];
+
+  /* Fortunas del omikuji (todas 大吉, obviamente) */
+  const FORTUNES=[
+    'Hoy la aldea entera conspira para hacerte sonreír. Déjate consentir.',
+    'Alguien a kilómetros de distancia te ama más que ayer. (Soy yo. Siempre soy yo.)',
+    'Tu gato te va a mirar con más ternura que de costumbre. Aprovéchalo.',
+    'La fortuna dice: te mereces exactamente lo mismo que das. Y das muchísimo.',
+    'Hoy eres el personaje principal de un buen capítulo. Como siempre.',
+    'Un mensaje bonito te llega pronto. Pista: lo mando yo.',
+    'El amor que siembras vuelve multiplicado. Sigue regando.',
+    'Mala suerte en el amor: imposible. El amor ya te eligió.',
+    'Hoy se te va a cruzar algo pequeño y bueno en el camino. Fíjate bien.',
+    'La suerte grande está tardando porque va empaquetando todo lo que mereces.'
+  ];
+
+  /* Respuestas del guardián peludo */
+  const CATMSGS=['Miau ♥','Prrrrr… 🐾','Nyaa~ ♥','*ronronea tu nombre*','(El guardián está satisfecho. Te quiere casi tanto como yo.)'];
+
+  /* La carta. Escríbela como quieras: respeta los saltos de línea. */
+  const LETTER=`Samy:
+
+Si estás leyendo esto, la página funcionó (y resulta que soy más ninja de lo que parezco).
+
+Quería escribirte algo distinto: no un mensaje de diez segundos, sino algo que se quede. Una carta, como las de antes, pero con temática de aldea.
+
+A veces me cuesta expresarme. No porque sienta poco: siento muchísimo, y las palabras se me quedan cortas. Tú me das tanto cariño y a veces me quedo pensando si te lo devuelvo completo. Esta página entera es mi respuesta: todo lo que tengo, lo tienes tú.
+
+He aprendido que querernos a la distancia no se mide en kilómetros, sino en detalles: tu meme a mitad de la noche, la canción que me recuerdas, el video de anime que me mandas "solo porque sí", y tu "te amo" que nunca falta. Yo trato de devolverte lo mismo, a mi manera torpe pero sincera.
+
+Sé que hay días en que dudas de ti, en que el ánimo te baja o los celos te visitan. Quiero que sepas que nunca me molestan: eres humana, es parte del proceso, y me gustas entera. Cuando eso pase, vuelve aquí: cada botón de esta página es un pedazo de mí recordándote lo increíble que eres.
+
+Gracias por tu paciencia, por tu energía, por cuidar de lo tuyo (sí, también de tu guardián peludo) y por quedarte conmigo mientras aprendo a quererte mejor.
+
+Te amo, equivalente al tuyo o más: hoy, mañana y todos los días que me dejes.
+
+— Abry
+
+PD: saluda al guardián de mi parte. Él ya sabe que eres mi persona favorita de la aldea.`;
+
+  /* ════════ FIN DE LA ZONA DE EDICIÓN ════════ */
+
+  /* Marquesina */
+  const row=words.map(w=>`<span>${w}</span><em>❀</em>`).join('');
+  document.getElementById('mq').innerHTML=row+row+row+row;
+
+  /* Contador en vivo desde el 18 de agosto de 2026 */
+  const start=new Date(2026,7,18,0,0,0);
+  const $=id=>document.getElementById(id);
+
+  /* Rango ninja de la relación (sube con los días juntos) */
+  const RANKS=[[0,'Estudiantes de la Academia'],[30,'Genin del Amor'],[90,'Chunin del Amor'],[180,'Jonin del Amor'],[365,'Anbu del Corazón'],[730,'Hokage del Amor (de por vida)']];
+  function rank(){
+    const days=Math.floor((Date.now()-start)/864e5);
+    let i=RANKS.length-1;
+    while(i>0&&days<RANKS[i][0])i--;
+    $('rankname').textContent='Rango de la relación: '+RANKS[i][1];
+    if(i<RANKS.length-1){
+      const lo=RANKS[i][0],hi=RANKS[i+1][0];
+      $('ranknext').textContent='próximo ascenso ('+RANKS[i+1][1]+') en '+(hi-days)+' días';
+      $('rankfill').style.width=Math.min(100,(days-lo)/(hi-lo)*100)+'%';
+    }else{
+      $('ranknext').textContent='rango máximo alcanzado: el amor ya es Hokage';
+      $('rankfill').style.width='100%';
+    }
+    $('weeks').textContent=Math.floor(days/7);
+  }
+  let lastd=-1;
+  function tick(){
+    let t=Math.max(0,Math.floor((Date.now()-start)/1000));
+    const d=Math.floor(t/86400);
+    $('d').textContent=d;
+    $('h').textContent=Math.floor(t%86400/3600);
+    $('m').textContent=Math.floor(t%3600/60);
+    $('s').textContent=t%60;
+    if(d!==lastd){lastd=d;rank()}
+  }
+  rank();tick();setInterval(tick,1000);
+
+  /* Aparecer al hacer scroll */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)});
+
+  /* Carta con máquina de escribir */
+  const btn=$('open'),paper=$('paper'),txt=$('txt');
+  let timer=null,opened=false;
+  btn.addEventListener('click',()=>{
+    opened=!opened;
+    clearInterval(timer);
+    if(!opened){paper.classList.remove('show');btn.textContent='Abrir mi carta ♥';return}
+    paper.classList.add('show');btn.textContent='Cerrar carta ♥';txt.textContent='';
+    let i=0;
+    timer=setInterval(()=>{
+      txt.textContent=LETTER.slice(0,++i);
+      if(i%40===0)burst(1,window.innerWidth/2,window.innerHeight*.85);
+      if(i>=LETTER.length){clearInterval(timer);burst(14,window.innerWidth/2,window.innerHeight/2)}
+    },26);
+  });
+
+  /* Modo Inner Sakura */
+  let lastA=-1;
+  $('cha').addEventListener('click',e=>{
+    let i;do{i=Math.floor(Math.random()*AFFIRM.length)}while(i===lastA);
+    lastA=i;
+    const el=$('chasay');
+    el.classList.remove('show');void el.offsetWidth;
+    el.textContent=AFFIRM[i];el.classList.add('show');
+    burst(14,e.clientX,e.clientY);
+    chaPops(e.clientX,e.clientY);
+  });
+  function chaPops(x,y){
+    const colors=['#9fe8c2','#ffb7cf','#f5c96b'];
+    for(let i=0;i<4;i++){
+      const s=document.createElement('span');
+      s.className='chapop';s.textContent='¡CHA!';
+      s.style.left=Math.max(70,x+(Math.random()-.5)*280)+'px';
+      s.style.top=Math.max(50,y+(Math.random()-.5)*200)+'px';
+      s.style.color=colors[i%3];
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),1300);
+    }
+  }
+
+  /* Sello Byakugō */
+  let lastH=-1;
+  $('heal').addEventListener('click',e=>{
+    let i;do{i=Math.floor(Math.random()*HEALS.length)}while(i===lastH);
+    lastH=i;
+    const el=$('healsay');
+    el.classList.remove('show');void el.offsetWidth;
+    el.textContent=HEALS[i];el.classList.add('show');
+    petalStorm(70);
+    const g=document.createElement('div');
+    g.className='healglow';
+    document.body.appendChild(g);
+    setTimeout(()=>g.remove(),3300);
+  });
+
+  /* Omikuji */
+  let lastF=-1;
+  $('omikuji').addEventListener('click',()=>{
+    let i;do{i=Math.floor(Math.random()*FORTUNES.length)}while(i===lastF);
+    lastF=i;
+    $('lucknum').textContent=Math.floor(Math.random()*100)+1;
+    const slip=$('slip');
+    slip.classList.remove('show');void slip.offsetWidth;
+    $('fortunetxt').textContent=FORTUNES[i];
+    slip.classList.add('show');
+  });
+
+  /* Guardián peludo */
+  function petCat(e){
+    const el=$('catmsg');
+    el.classList.remove('show');void el.offsetWidth;
+    el.textContent=CATMSGS[Math.floor(Math.random()*CATMSGS.length)];
+    el.classList.add('show');
+    burstPaws(8,e.clientX,e.clientY);
+  }
+  $('cat').addEventListener('click',petCat);
+  $('catface').addEventListener('click',petCat);
+
+  /* Estallidos al tocar */
+  function burst(n,x,y){
+    for(let i=0;i<n;i++){
+      const s=document.createElement('span');
+      s.className='pop';s.textContent=['❀','♥','✿','♡','✧'][Math.floor(Math.random()*5)];
+      s.style.left=x+'px';s.style.top=y+'px';
+      s.style.fontSize=(14+Math.random()*24)+'px';
+      s.style.setProperty('--dx',((Math.random()-.5)*340)+'px');
+      s.style.setProperty('--rot',((Math.random()-.5)*90)+'deg');
+      s.style.animationDuration=(2.2+Math.random()*2)+'s';
+      document.body.appendChild(s);setTimeout(()=>s.remove(),4600);
+    }
+  }
+  function burstPaws(n,x,y){
+    for(let i=0;i<n;i++){
+      const s=document.createElement('span');
+      s.className='pop';s.textContent='🐾';
+      s.style.left=x+'px';s.style.top=y+'px';
+      s.style.fontSize=(16+Math.random()*20)+'px';
+      s.style.setProperty('--dx',((Math.random()-.5)*320)+'px');
+      s.style.setProperty('--rot',((Math.random()-.5)*90)+'deg');
+      s.style.animationDuration=(2+Math.random()*1.6)+'s';
+      document.body.appendChild(s);setTimeout(()=>s.remove(),4200);
+    }
+  }
+  $('petal').addEventListener('click',e=>burst(26,e.clientX,e.clientY));
+  window.addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON')burst(5,e.clientX,e.clientY)});
+
+  /* Cielo: estrellas, pétalos de sakura y fugaces */
+  const cv=$('sky'),cx=cv.getContext('2d');
+  let W,H,stars=[],petals=[],shoots=[],mx=0,my=0;
+  const PCOLORS=['#ffd3e3','#ffb3cd','#f8a3c3','#ffd9e8','#ff9fc2'];
+  function size(){
+    const r=devicePixelRatio||1;
+    W=innerWidth;H=innerHeight;
+    cv.width=W*r;cv.height=H*r;
+    cx.setTransform(r,0,0,r,0,0);
+    stars=Array.from({length:Math.min(170,Math.floor(W*H/6500))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.28,v:Math.random()*.02+.005,z:Math.random()*.8+.2}));
+  }
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',e=>{mx=(e.clientX/W-.5);my=(e.clientY/H-.5)});
+  function spawnPetal(){
+    petals.push({x:Math.random()*W,y:-24,s:5+Math.random()*9,v:.5+Math.random()*.9,w:Math.random()*6.28,ws:.008+Math.random()*.02,r:Math.random()*6.28,vr:(Math.random()-.5)*.04,c:PCOLORS[Math.floor(Math.random()*PCOLORS.length)],a:.55+Math.random()*.35});
+  }
+  setInterval(()=>{if(petals.length<Math.min(26,Math.floor(W/50)))spawnPetal()},560);
+  setInterval(()=>{if(Math.random()<.55)shoots.push({x:Math.random()*W*.8,y:Math.random()*H*.32,l:0,v:7+Math.random()*5})},4200);
+  function petalStorm(n){
+    for(let i=0;i<n;i++){
+      setTimeout(()=>{
+        petals.push({x:Math.random()*W,y:-24-Math.random()*H*.3,s:6+Math.random()*10,v:1.4+Math.random()*1.4,w:Math.random()*6.28,ws:.02+Math.random()*.03,r:Math.random()*6.28,vr:(Math.random()-.5)*.09,c:PCOLORS[Math.floor(Math.random()*PCOLORS.length)],a:.6+Math.random()*.3});
+      },i*22);
+    }
+  }
+  function drawPetal(p){
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);
+    cx.globalAlpha=p.a;cx.fillStyle=p.c;
+    const s=p.s;
+    cx.beginPath();
+    cx.moveTo(0,-s*.7);
+    cx.quadraticCurveTo(s*.95,-s*.55,s*.7,s*.3);
+    cx.quadraticCurveTo(s*.4,s*.62,s*.16,s*.5);
+    cx.quadraticCurveTo(0,s*.4,-s*.16,s*.5);
+    cx.quadraticCurveTo(-s*.4,s*.62,-s*.7,s*.3);
+    cx.quadraticCurveTo(-s*.95,-s*.55,0,-s*.7);
+    cx.closePath();cx.fill();
+    cx.restore();
+  }
+  function frame(){
+    cx.clearRect(0,0,W,H);
+    for(const s of stars){
+      s.p+=s.v;const a=.35+Math.sin(s.p)*.35;
+      cx.fillStyle=`rgba(255,228,236,${a})`;
+      cx.beginPath();cx.arc(s.x+mx*30*s.z,s.y+my*30*s.z,s.r,0,6.28);cx.fill();
+    }
+    for(const p of petals){
+      p.y+=p.v;p.w+=p.ws;p.r+=p.vr;p.x+=Math.sin(p.w)*1.1;
+      drawPetal(p);
+    }
+    petals=petals.filter(p=>p.y<H+40);
+    for(const s of shoots){
+      s.x+=s.v;s.y+=s.v*.45;s.l+=1;
+      const g=cx.createLinearGradient(s.x,s.y,s.x-90,s.y-40);
+      g.addColorStop(0,'rgba(245,201,107,.9)');g.addColorStop(1,'rgba(245,201,107,0)');
+      cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-90,s.y-40);cx.stroke();
+    }
+    shoots=shoots.filter(s=>s.x<W+100&&s.y<H+100);
+    requestAnimationFrame(frame);
+  }
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame();
+</script>
+</body>
+</html>
